@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TrendHub</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- AUTH CONTAINER -->
+<div id="authContainer">
+  <!-- SIGNUP -->
+  <div id="signupPage" class="auth-page">
+    <h2>Create Account</h2>
+    <input id="suName" placeholder="Name">
+    <input id="suUsername" placeholder="Username">
+    <input id="suEmail" placeholder="Email">
+    <input id="suCountry" placeholder="Country">
+    <input id="suState" placeholder="State">
+    <input id="suPassword" type="password" placeholder="Password">
+    <input id="suRePassword" type="password" placeholder="Re-password">
+    <button onclick="signup()">Save</button>
+    <p onclick="showLogin()">Already have an account?</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginPage" class="auth-page hidden">
+    <h2>Login</h2>
+    <input id="liUser" placeholder="Email">
+    <input id="liPassword" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      <button onclick="openOverlay('notification')">🔔</button>
+      <button onclick="openOverlay('setting')">⚙️</button>
+    </div>
+    <h3>TrendHub</h3>
+  </div>
+
+  <!-- SEARCH -->
+  <input class="search-bar" placeholder="Search..." onclick="openOverlay('search')"/>
+
+  <!-- TABS -->
+  <div class="tab home-tab">🏠 Home Feed</div>
+
+  <div class="tab reels-tab">
+    <div class="reel-box">Reel Video</div>
+    <div class="reel-actions">❤️ 💬 🔁 ⬇ 🎵</div>
+  </div>
+
+  <div class="tab post-tab">
+    <div class="post-tabs">
+      <button onclick="showPostType('image')">Images</button>
+      <button onclick="showPostType('reel')">Reel</button>
+    </div>
+
+    <div id="imagePost">
+      <input type="file">
+      <button onclick="createImagePost()">Post Image</button>
+    </div>
+
+    <div id="reelPost" class="hidden">
+      <input type="file">
+      <button onclick="createReelPost()">Post Reel</button>
+    </div>
+  </div>
+
+  <div class="tab comment-tab">
+    <p>No comments yet</p>
+  </div>
+
+  <!-- PROFILE TAB (DEFAULT AFTER LOGIN) -->
+  <div class="tab profile-tab active">
+    <div class="profile">
+      <img src="https://via.placeholder.com/80">
+      <h3 id="profileUsername"></h3>
+      <p>Bio here</p>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button onclick="switchTab(0)">Home</button>
+    <button onclick="switchTab(1)">Reels</button>
+    <button onclick="switchTab(2)">Post</button>
+    <button onclick="switchTab(3)">Comment</button>
+    <button onclick="switchTab(4)">Profile</button>
+  </div>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" class="hidden"></div>
+
+<!-- 🔥 FIREBASE SDK (FIRST) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- 🔥 MAIN JS (LAST) -->
+<script src="script.js"></script>
+</body>
+</html>
